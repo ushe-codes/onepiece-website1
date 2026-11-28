@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>the world of one piece</title>
+        <style>
+            html {
+                scroll-behavior: smooth;
+            }
+            body {
+                background-color: #101820;
+                color: white;
+                font-family: arial, sans-serif;
+            }
+            nav {
+                background-color: #2576b4;
+                padding:20px;
+                display: flex;
+                justify-content: space-between;
+                align-items:center;
+                position: sticky;
+                top: 0;
+                z-index: 100;
+            }
+            nav h2{
+                color:#ffcc00;
+            }
+            nav ul{
+                display: flex;
+                list-style: none;
+                gap: 25px;
+            }
+            nav a{
+                color: white;
+                text-decoration: none;
+                transition: 0.3s;
+            }
+            nav a:hover {
+                color: #ffcc00;
+            }
+            .home {
+                height: 90vh;
+                background-image:linear-gradient (rgba(0,0,0,0,5), rgba(0,0,0,0,7)),url(https://www.google.com/imgres?q=luffy%27s%20crew&imgurl=https%3A%2F%2Fi.redd.it%2Fcrl5uy5b5fpe1.png&imgrefurl=https%3A%2F%2Fwww.reddit.com%2Fr%2FPiratefolk%2Fcomments%2F1je15ie%2Falthough_luffy_does_care_about_each_and_every%2F&docid=mVb9xN3hUl3qLM&tbnid=VfU7pMZJJMeN3M&vet=12ahUKEwjrweKGxqOYAxVr_rsIHWeXHbMQnPAOegUIhgIQAA..i&w=1080&h=1357&hcb=2&ved=2ahUKEwjrweKGxqOYAxVr_rsIHWeXHbMQnPAOegUIhgIQAA);
+                background-size: cover;
+                background-position: center;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+            .home-content h1 {
+                font-size:45px;
+                text-shadow: 3px 3px 10px black;
+                animation: appear 2s ease;
+            }
+            .home-content p {
+                font-size: 22px;
+                margin: 20px;
+            }
+            .btn {
+                display: inline-block;
+                background-color: #ffcc00;
+                color: black;
+                padding: 15px 30px;
+                text-decoration: none;
+                border-radius: 25px;
+                transition: 0.4s;
+            }
+            .btn:hover {
+                background-color:#ff6600;
+                transform: scale(1.1);
+                box-shadow: 0 0 20px #ff6600;
+            }
+            section {
+                padding: 60px 30px;
+            }
+            .section-title {
+                text-align: center;
+                font-size: 35px;
+                color: #ffcc00;
+                margin-bottom: 40px;
+            }
+            .container {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 25px;
+            }
+            .card {
+                background-color: #203647;
+                width: 220px;
+                padding: 15px;
+                border-radius: 15px;
+                text-align: center;
+                transition: 0.4s;
+                box-shadow: 0 5px 15px rgba(0,0,0,0,4);
+            }
+            .card img {
+                width: 100%;
+                height: 230px;
+                object-fit: cover;
+                border-radius: 10px;
+                transition: 0.4s;
+            }
+            .card h2 {
+                color: #ffcc00;
+                margin: 15px 0;
+            }
+            .card p {
+                color: #ddd;
+            }
+            .card:hover {
+                transform: scale (1.07);
+                box-shadow: 0 10px 25px #ffcc00;
+            }
+            .card:hover img{
+                filter: brightness(1.2);
+            }
+            .fruit-card  {
+                background-color:#302044;
+                width: 280px;
+                padding: 20px;
+                text-align: center;
+                border-radius: 15px;
+                overflow: hidden;
+                transition: 0.4s;
+            }
+            .fruit-card img {
+               width: 100%;
+               height: 200px;
+               object-fit: cover;
+               border-radius: 10px;
+               transition: 0.4s;
+            }
+            .fruit-card h2 {
+                 color: #ffcc00;
+                margin: 15px 0;
+            }
+            .fruit-card:hover {
+                transform: translayteY(-10px);
+                box-shadow: 0 0 20px purple;
+            }
+            .fruit-card:hover img {
+                transform: scale(1.1);
+            }
+            footer {
+                background-color: #7e1c1c;
+                text-align: center;
+                padding: 35px;
+                line-height: 2;
+            }
+            footer h2{
+                color: #ffcc00;
+            }
+            .pirate-generator {
+             background-color: #172b3a;
+               padding: 35px;
+              margin: 40px auto;
+             max-width: 500px;
+             text-align: center;
+             border-radius: 20px;
+             box-shadow: 0 0 20px rgba(255,204,0,0.2);
+            }
+
+.pirate-generator h2 {
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.pirate-generator p {
+    margin-bottom: 20px;
+}
+
+.pirate-generator button {
+    background-color: #2576b4;
+    color: black;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.pirate-generator button:hover {
+    background-color: #172b3a;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px cyan;
+}
+
+.pirate-result {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #276ca1;
+    border-radius: 15px;
+    display: none;
+}
+
+.pirate-result.show {
+    display: block;
+    animation: pirateAppear 0.7s ease;
+}
+
+.pirate-result h2 {
+    color: #ffcc00;
+    margin: 15px 0;
+}
+
+.pirate-result h3 {
+    color: #ffcc00;
+    margin-bottom: 10px;
+}
+
+.pirate-result p {
+    margin: 10px 0;
+}
+
+@keyframes pirateAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.7) rotate(-5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+            @keyframes appear {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px)
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            @media (max-width: 600px) {
+                nav{
+                    flex-direction: column;
+                    gap: 15px;
+                }
+                nav ul{
+                    gap: 12px;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+                .h0me-content h1 {
+                    font-size: 30px
+                }
+                .card
+                .fruit-card {
+                    width: 100%;
+                    max-width: 350px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <h2>ONE PIECE</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#crew">Crew</a></li>
+                <li><a href="#fruits">Devil Fruits</a></li>
+            </ul>
+        </nav>
+        <section id="home" class="home">
+            <div class="home-conten">
+                <h1>THE WORLD OF ONE PIECE</h1>
+                <p>Set Sail for the Grand Line!</p>
+                <a href="#crew" class="btn">Explore the Crew</a>
+            </div>
+        </section>
+        <section id="crew">
+            <h1 class="section-title">The Straw Hat Pirates</h1>
+            <div class="pirate-generator">
+
+              <h2>🏴‍☠️ Who Will Join Your Crew?</h2>
+
+             <p>Discover a random Straw Hat Pirate!</p>
+
+             <button onclick="randomPirate()">
+               Discover a Pirate
+             </button>
+  
+             <div id="result" class="pirate-result">
+               <h3>Your pirate is waiting...</h3>
+             </div>
+
+            </div>
+            <p id="result"></p>
+            <div class="container">
+                <div class="card">
+                    <img src="https://miro.medium.com/v2/resize:fit:1200/0*j7sVnq-dE0XWdS12.jpeg" alt="luffy">  
+                    <h2>Monkey D. Luffy</h2>
+                    <p>Captain of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://media.cdnws.com/_i/136023/p%7B1280%7D-130549/282/49/zoro-wano-enma-one-piece.jpeg" alt="zoro">
+                    <h2>Roronoa Zoro</h2>
+                    <p>The Swordsman of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoxLsXkQcDYjogcaNrEtvt3egMxWcd56IL5MZmF33J5XgH1iL2wqsNPsAc&s=10" alt="Sanji">
+                    <h2>Vinsmoke Sanji</h2>
+                    <p>the cook of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://static.opecards.fr/characters/image-cartes-a-collectionner-one-piece-card-game-tcg-opecards-tony-tony-chopper.webp" alt="Chopper">
+                    <h2>Tony Chopper</h2>
+                    <p>the doctor of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://i.pinimg.com/736x/fa/b7/60/fab76037695cc098fa25a8bfca0e5155.jpg" alt="Ussop">
+                    <h2>Ussop</h2>
+                    <p>The sniper of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEeALyBpf9exSD7h9JUkW5V1sbdOtiM9avJPQ-yKtj2g&s=10" alt="Nami">
+                    <h2>Nami</h2>
+                    <p>The navigator of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRT5U8xlZ-EA_1WEBRcj0gWcWw809thx0RER8wSG-_kGw&s=10" alt="Franky">
+                    <h2>Franky</h2>
+                    <p>The shipright of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQH3DRJ47DVuIEnlvDuFT8jTw8FDw7B94WRCSWgmJV_w&s=10" alt="Robin">
+                    <h2>Nico Robin</h2>
+                    <p>The one named the demon child</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfeOfNtk0_3lBo_FrcXJV2dJSZxn7mwPQbX0wM2H9PHg&s=10" alt="Jimbei">
+                    <h2>Jimbei</h2>
+                    <p>The only fishman of the straw hat pirates</p>
+                </div>
+                <div class="card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlF6iH_6mhaXT81u1GFgdT52fQzDcBFmAdRqRHVw34Vw&s=10" alt="Brook">
+                    <h2>Brook</h2>
+                    <p>The musician of the straw hat pirates</p>
+                </div>
+            </div>
+        </section>
+        <section id="fruits">
+            <h1 class="section-title">Most Known Devil Fruits</h1>
+            <div class="container">
+                <div class="fruit-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYexsPf2mxBXItkOX1fLDPK5rb2wGuWPcIoJjFVQDBR5sXKylb2nNvgWZn&s=10" alt="gomu gomu nomi">
+                    <h2>The gum gum fruit</h2>
+                    <p>Luffy's Fruit</p>
+                </div>
+                <div class="fruit-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdyqhXJIjvE3EEwSXRsldg139kYZ2-nL-k2P_9UDyqGA&s=10" alt="mera mera nomi">
+                    <h2>The flame flame fruit</h2>
+                    <p>Ace's fruit (later to be Sabo's fruit)</p>
+                </div>
+                <div class="fruit-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxTxkgWF7LNCkRbhUfTsVqZIAGuN2nkyN0bIf5oIHSMBe0e35FqlEILwQ&s=10" alt="ope ope nomi">
+                    <h2>The op-op fruit</h2>
+                    <p>Law's Fruit</p>
+                </div>
+            </div>
+        </section>
+        <footer>
+            <h2>ONE PIECE WORLD</h2>
+            <p>Thanks for visiting the Grand Line!</p>
+            <p>Created by: Ali Ataya</p>
+            <p>One Piece Fan Website</p>
+        </footer>
+        <script>
+            function randomPirate() {
+
+    let pirates = [
+
+        {
+            name: "Monkey D. Luffy",
+            role: "Captain",
+            ability: "Gum-Gum Powers",
+            bounty: "3,000,000,000 Berries",
+        },
+
+        {
+            name: "Roronoa Zoro",
+            role: "Swordsman",
+            ability: "Three Sword Style",
+            bounty: "1,111,000,000 Berries",
+        },
+
+        {
+            name: "Nami",
+            role: "Navigator",
+            ability: "Weather Control",
+            bounty: "366,000,000 Berries",
+        },
+
+        {
+            name: "Sanji",
+            role: "Cook",
+            ability: "Diable Jambe",
+            bounty: "1,032,000,000 Berries",
+        },
+
+        {
+            name: "Tony Tony Chopper",
+            role: "Doctor",
+            ability: "Human-Human Fruit",
+            bounty: "1,000 Berries",
+        },
+        {
+            name: "Franky",
+            role: "Shipright",
+            ability: "Cyborg",
+            bounty: "394,000,000 Berries",
+        },
+        {
+            name: "Jimbe",
+            role: "Helmsman",
+            ability: "Water kung fu",
+            bounty: "1,100,000,000 Berries",
+        },
+        {
+            name: "Ussop",
+            role: "Sniper",
+            ability: "slingshot",
+            bounty: "500,000,000 Berries",
+        },
+        {
+            name: "Brook",
+            role: "Musician",
+            ability: "Soul Guitar",
+            bounty: "383,000,000 Berries",
+        },
+        {
+            name: "Nico Robin",
+            role: "Archaeologist",
+            ability: "Flower-Flower Fruit",
+            bounty: "930,000,000 Berries",
+        }
+    ];
+
+    let number = Math.floor(Math.random() * pirates.length);
+
+    let pirate = pirates[number];
+
+    let result = document.getElementById("result");
+
+    result.innerHTML = `
+
+        <h2>${pirate.name}</h2>
+
+        <p><strong>Role:</strong> ${pirate.role}</p>
+
+        <p><strong>Ability:</strong> ${pirate.ability}</p>
+
+        <p><strong>Bounty:</strong> ${pirate.bounty}</p>
+
+        <h3>Welcome to the Straw Hat Crew!</h3>
+    `;
+    result.classList.remove("show");
+
+    void result.offsetWidth;
+
+    result.classList.add("show");
+}
+        </script>
+    </body>
+</html>
